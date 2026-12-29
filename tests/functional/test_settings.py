@@ -94,6 +94,17 @@ class TestSettingsList(unittest.TestCase):
         self.assertTrue('git-settings.test.geta=valuea' in configs_list)
         self.assertTrue('git-settings.test.getb=valueb' in configs_list)
 
+    def test_list_section_with_caret(self):
+        self.repo.git.config('--local', 'test.sub^.val', '1')
+
+        self.assertEqual(self.repo.git.settings('list', '--local', 'test.sub^'), 'test.sub^.val=1')
+
+    def test_list_section_with_literal_dot(self):
+        self.repo.git.config('--local', 'test.sub.foo.val', '1')
+        self.repo.git.config('--local', 'test.subXfoo.val', '2')
+
+        self.assertEqual(self.repo.git.settings('list', '--local', 'test.sub.foo'), 'test.sub.foo.val=1')
+
     def test_list_local(self):
 
         # when

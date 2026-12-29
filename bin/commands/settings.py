@@ -126,6 +126,7 @@ def _get_config_contents(config: git.ConfigOption | str | None) -> str:
 
 
 def _limit_config_to_section(config_contents: list[str], section: str) -> list[str]:
+    section = re.escape(section)
     config_section = []
     for config in config_contents:
         match = re.match(rf'^({section})\.[-a-zA-Z0-9]+{os.linesep}.*$', config)
